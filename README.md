@@ -1,7 +1,6 @@
 # Power Orchestrator 🚀
 
-[![Python](https://img.shields.ios://img.shields.io/badge/Platform-Windows-blueelds.tps://img.shields.io/badge/License-
-[![Version](https://img.shields.io/badge/Version-1.0.0-orangeIntelligent Power Management System with NPU Acceleration**
+
 
 Power Orchestrator is an AI-powered system that revolutionizes computer power management through intelligent automation and predictive analytics. Using Intel's Neural Processing Unit (NPU), it learns your usage patterns and proactively optimizes performance, power consumption, and thermal management.
 
@@ -191,3 +190,4 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 **⚡ Experience intelligent power management with AI-driven optimization! ⚡**
 
 *Star ⭐ this repository if you find it useful!*
+
