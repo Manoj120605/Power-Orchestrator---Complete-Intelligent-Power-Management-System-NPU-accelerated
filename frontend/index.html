@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Power Orchestrator — Intelligent Power Management System with NPU Acceleration">
+    <title>Power Orchestrator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+    <!-- ── Custom Title Bar ───────────────────────────────────────────── -->
+    <div class="titlebar" id="titlebar">
+        <div class="titlebar__left">
+            <div class="titlebar__icon" id="titlebar-icon"></div>
+            <span class="titlebar__name">Power Orchestrator</span>
+            <span class="titlebar__ver">v2.0</span>
+        </div>
+        <div class="titlebar__center">
+            <div class="titlebar__status" id="connection-status">
+                <span class="status-dot"></span>
+                <span class="connection-label">Connecting...</span>
+            </div>
+        </div>
+        <div class="titlebar__controls">
+            <button class="titlebar__btn titlebar__btn--minimize" title="Minimize">
+                <svg viewBox="0 0 12 12"><line x1="2" y1="6" x2="10" y2="6"/></svg>
+            </button>
+            <button class="titlebar__btn titlebar__btn--maximize" title="Maximize">
+                <svg viewBox="0 0 12 12"><rect x="2" y="2" width="8" height="8" rx="1"/></svg>
+            </button>
+            <button class="titlebar__btn titlebar__btn--close" title="Close">
+                <svg viewBox="0 0 12 12"><line x1="2" y1="2" x2="10" y2="10"/><line x1="10" y1="2" x2="2" y2="10"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- ── App Container ──────────────────────────────────────────────── -->
+    <div class="app">
+
+        <!-- ── Sidebar ────────────────────────────────────────────────── -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar__nav">
+                <button class="sidebar__btn active" data-view="dashboard" title="Dashboard">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+                    <span>Dashboard</span>
+                </button>
+                <button class="sidebar__btn" data-view="npu" title="NPU Intelligence">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="15" x2="23" y2="15"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="15" x2="4" y2="15"/></svg>
+                    <span>NPU</span>
+                </button>
+                <button class="sidebar__btn" data-view="power" title="Power Management">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                    <span>Power</span>
+                </button>
+                <button class="sidebar__btn" data-view="thermal" title="Thermal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
+                    <span>Thermal</span>
+                </button>
+                <button class="sidebar__btn" data-view="processes" title="Processes">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    <span>Processes</span>
+                </button>
+                <button class="sidebar__btn" data-view="analytics" title="Analytics">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+                    <span>Analytics</span>
+                </button>
+            </div>
+            <div class="sidebar__footer">
+                <div class="sidebar__health">
+                    <svg class="health-ring" viewBox="0 0 36 36">
+                        <path class="health-ring__bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                        <path class="health-ring__fg" id="health-ring" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                    </svg>
+                    <span class="health-ring__val" id="health-value">--</span>
+                </div>
+                <span class="sidebar__health-label">Health</span>
+            </div>
+        </nav>
+
+        <!-- ── Main Content ───────────────────────────────────────────── -->
+        <main class="content" id="content">
+
+            <!-- === VIEW: Dashboard ===================================== -->
+            <section class="view view--active" id="view-dashboard">
+
+                <!-- Top metric strip -->
+                <div class="metric-strip">
+                    <div class="metric-strip__item">
+                        <div class="metric-strip__gauge" id="strip-cpu">
+                            <canvas width="56" height="56"></canvas>
+                        </div>
+                        <div class="metric-strip__info">
+                            <span class="metric-strip__val" id="val-cpu">--%</span>
+                            <span class="metric-strip__label">CPU</span>
+                        </div>
+                    </div>
+                    <div class="metric-strip__item">
+                        <div class="metric-strip__gauge" id="strip-ram">
+                            <canvas width="56" height="56"></canvas>
+                        </div>
+                        <div class="metric-strip__info">
+                            <span class="metric-strip__val" id="val-ram">--%</span>
+                            <span class="metric-strip__label">RAM</span>
+                        </div>
+                    </div>
+                    <div class="metric-strip__item">
+                        <div class="metric-strip__gauge" id="strip-disk">
+                            <canvas width="56" height="56"></canvas>
+                        </div>
+                        <div class="metric-strip__info">
+                            <span class="metric-strip__val" id="val-disk">--%</span>
+                            <span class="metric-strip__label">DISK</span>
+                        </div>
+                    </div>
+                    <div class="metric-strip__divider"></div>
+                    <div class="metric-strip__item metric-strip__item--temp">
+                        <span class="metric-strip__val metric-strip__val--lg" id="val-temp">--°C</span>
+                        <span class="metric-strip__label">CPU Temp</span>
+                    </div>
+                    <div class="metric-strip__item metric-strip__item--temp">
+                        <span class="metric-strip__val metric-strip__val--lg" id="val-gpu-temp">--°C</span>
+                        <span class="metric-strip__label">GPU Temp</span>
+                    </div>
+                    <div class="metric-strip__divider"></div>
+                    <div class="metric-strip__item">
+                        <span class="metric-strip__val" id="val-freq">-- MHz</span>
+                        <span class="metric-strip__label">CPU Freq</span>
+                    </div>
+                    <div class="metric-strip__item">
+                        <span class="metric-strip__val" id="val-ram-used">-- GB</span>
+                        <span class="metric-strip__label">RAM Used</span>
+                    </div>
+                    <div class="metric-strip__item">
+                        <span class="metric-strip__val" id="val-net-up">-- KB/s</span>
+                        <span class="metric-strip__label">Net &#8593;</span>
+                    </div>
+                    <div class="metric-strip__item">
+                        <span class="metric-strip__val" id="val-net-down">-- KB/s</span>
+                        <span class="metric-strip__label">Net &#8595;</span>
+                    </div>
+                </div>
+
+                <!-- Charts area -->
+                <div class="dash-grid">
+                    <div class="pane pane--chart">
+                        <div class="pane__head">
+                            <span class="pane__title">CPU Usage</span>
+                            <span class="pane__badge" id="cpu-badge">--%</span>
+                        </div>
+                        <div class="pane__canvas"><canvas id="chart-cpu"></canvas></div>
+                    </div>
+                    <div class="pane pane--chart">
+                        <div class="pane__head">
+                            <span class="pane__title">Memory Usage</span>
+                            <span class="pane__badge pane__badge--violet" id="mem-badge">--%</span>
+                        </div>
+                        <div class="pane__canvas"><canvas id="chart-mem"></canvas></div>
+                    </div>
+                    <div class="pane pane--chart">
+                        <div class="pane__head">
+                            <span class="pane__title">Temperature</span>
+                            <span class="pane__badge pane__badge--amber" id="temp-badge">--°C</span>
+                        </div>
+                        <div class="pane__canvas"><canvas id="chart-temp"></canvas></div>
+                    </div>
+                    <div class="pane pane--processes">
+                        <div class="pane__head">
+                            <span class="pane__title">Top Processes</span>
+                            <span class="pane__badge" id="dash-app-badge"></span>
+                        </div>
+                        <div class="pane__scroll">
+                            <table class="proctable" id="dash-proc-table">
+                                <thead><tr><th>Name</th><th>CPU</th><th>Mem</th><th>Status</th></tr></thead>
+                                <tbody id="dash-proc-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- === VIEW: NPU ============================================ -->
+            <section class="view" id="view-npu">
+                <div class="view__header">
+                    <h1 class="view__title">NPU Intelligence</h1>
+                    <span class="view__badge" id="npu-device-badge">--</span>
+                </div>
+
+                <div class="npu-layout">
+                    <!-- Pipeline -->
+                    <div class="pane npu-pipeline-pane">
+                        <div class="pane__head"><span class="pane__title">Inference Pipeline</span></div>
+                        <div class="npu-pipeline" id="npu-pipeline">
+                            <div class="pipeline-stage" data-stage="input"><div class="pipeline-dot"></div><span>Data Input</span></div>
+                            <div class="pipeline-conn"></div>
+                            <div class="pipeline-stage" data-stage="features"><div class="pipeline-dot"></div><span>Feature Extract</span></div>
+                            <div class="pipeline-conn"></div>
+                            <div class="pipeline-stage" data-stage="compile"><div class="pipeline-dot"></div><span>Model Compile</span></div>
+                            <div class="pipeline-conn"></div>
+                            <div class="pipeline-stage" data-stage="infer"><div class="pipeline-dot"></div><span>NPU Infer</span></div>
+                            <div class="pipeline-conn"></div>
+                            <div class="pipeline-stage" data-stage="result"><div class="pipeline-dot"></div><span>Prediction</span></div>
+                        </div>
+                    </div>
+
+                    <div class="npu-cols">
+                        <!-- Model Stats -->
+                        <div class="pane">
+                            <div class="pane__head"><span class="pane__title">Model Performance</span></div>
+                            <div class="pane__body">
+                                <div class="kv-row"><span class="kv-label">Model Accuracy</span><div class="kv-bar"><div class="kv-bar__fill" id="npu-accuracy-bar"></div></div><span class="kv-val" id="npu-accuracy">--%</span></div>
+                                <div class="kv-row"><span class="kv-label">Confidence</span><div class="kv-bar"><div class="kv-bar__fill kv-bar__fill--green" id="npu-confidence-bar"></div></div><span class="kv-val" id="npu-confidence">--%</span></div>
+                                <div class="kv-row"><span class="kv-label">Device</span><span class="kv-val" id="npu-device-name">--</span></div>
+                                <div class="kv-row"><span class="kv-label">ONNX Export</span><span class="kv-val" id="npu-onnx-status">--</span></div>
+                                <div class="kv-row"><span class="kv-label">Trained</span><span class="kv-val" id="npu-trained">--</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Latency Benchmark -->
+                        <div class="pane">
+                            <div class="pane__head"><span class="pane__title">Inference Latency</span></div>
+                            <div class="pane__body">
+                                <div class="latency-compare">
+                                    <div class="latency-row">
+                                        <span class="latency-label">CPU</span>
+                                        <div class="latency-track"><div class="latency-fill latency-fill--cpu" id="latency-cpu"></div></div>
+                                        <span class="latency-val" id="latency-cpu-val">--ms</span>
+                                    </div>
+                                    <div class="latency-row">
+                                        <span class="latency-label">NPU</span>
+                                        <div class="latency-track"><div class="latency-fill latency-fill--npu" id="latency-npu"></div></div>
+                                        <span class="latency-val" id="latency-npu-val">N/A</span>
+                                    </div>
+                                </div>
+                                <div class="kv-row" style="margin-top:12px"><span class="kv-label">OpenVINO</span><span class="kv-val" id="npu-ov-status">--</span></div>
+                                <div class="kv-row"><span class="kv-label">Devices</span><span class="kv-val" id="npu-devices-list">--</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- === VIEW: Power ========================================== -->
+            <section class="view" id="view-power">
+                <div class="view__header">
+                    <h1 class="view__title">Power Management</h1>
+                </div>
+                <div class="power-layout">
+                    <div class="pane">
+                        <div class="pane__head"><span class="pane__title">Power Profiles</span></div>
+                        <div class="pane__body">
+                            <div class="profile-grid" id="power-profiles"></div>
+                        </div>
+                    </div>
+                    <div class="pane">
+                        <div class="pane__head"><span class="pane__title">Battery</span></div>
+                        <div class="pane__body battery-pane-body">
+                            <div class="battery-block">
+                                <div class="battery-icon">
+                                    <div class="battery-icon__body"><div class="battery-icon__fill" id="battery-fill"></div></div>
+                                    <div class="battery-icon__tip"></div>
+                                </div>
+                                <div class="battery-text">
+                                    <span class="battery-text__pct" id="battery-percent">--%</span>
+                                    <span class="battery-text__src" id="battery-source">--</span>
+                                    <span class="battery-text__time" id="battery-time">--</span>
+                                </div>
+                            </div>
+                            <div class="kv-group" id="power-kv">
+                                <div class="kv-row"><span class="kv-label">Active Profile</span><span class="kv-val" id="pwr-active-profile">--</span></div>
+                                <div class="kv-row"><span class="kv-label">Last Change</span><span class="kv-val" id="pwr-last-change">--</span></div>
+                                <div class="kv-row"><span class="kv-label">Power Source</span><span class="kv-val" id="pwr-source">--</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pane pane--wide">
+                        <div class="pane__head"><span class="pane__title">Profile History</span></div>
+                        <div class="pane__scroll">
+                            <table class="proctable" id="power-history-table">
+                                <thead><tr><th>Time</th><th>From</th><th>To</th><th>Auto</th></tr></thead>
+                                <tbody id="power-history-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- === VIEW: Thermal ======================================== -->
+            <section class="view" id="view-thermal">
+                <div class="view__header">
+                    <h1 class="view__title">Thermal Monitor</h1>
+                    <span class="view__badge" id="thermal-status-badge">--</span>
+                </div>
+                <div class="thermal-layout">
+                    <div class="thermal-temps">
+                        <div class="temp-card">
+                            <span class="temp-card__label">CPU Temperature</span>
+                            <span class="temp-card__val" id="th-cpu-val">--°C</span>
+                            <div class="temp-card__bar"><div class="temp-card__fill" id="th-cpu-fill"></div></div>
+                        </div>
+                        <div class="temp-card">
+                            <span class="temp-card__label">GPU Temperature</span>
+                            <span class="temp-card__val" id="th-gpu-val">--°C</span>
+                            <div class="temp-card__bar"><div class="temp-card__fill" id="th-gpu-fill"></div></div>
+                        </div>
+                    </div>
+                    <div class="pane pane--wide">
+                        <div class="pane__head"><span class="pane__title">Temperature History</span></div>
+                        <div class="pane__canvas pane__canvas--lg"><canvas id="thermal-chart"></canvas></div>
+                    </div>
+                    <div class="pane">
+                        <div class="pane__head"><span class="pane__title">Cooling Profile</span></div>
+                        <div class="pane__body">
+                            <div class="cooling-grid" id="cooling-profiles"></div>
+                            <div class="kv-group" style="margin-top:12px">
+                                <div class="kv-row"><span class="kv-label">Active Cooling</span><span class="kv-val" id="th-cooling-active">--</span></div>
+                                <div class="kv-row"><span class="kv-label">Thermal Status</span><span class="kv-val" id="th-status-val">--</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pane">
+                        <div class="pane__head"><span class="pane__title">Alerts</span></div>
+                        <div class="pane__scroll pane__scroll--sm">
+                            <div class="alert-feed" id="thermal-alerts">
+                                <span class="text-muted">No alerts</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- === VIEW: Processes ====================================== -->
+            <section class="view" id="view-processes">
+                <div class="view__header">
+                    <h1 class="view__title">Process Monitor</h1>
+                    <span class="view__badge" id="proc-app-badge"></span>
+                </div>
+                <div class="pane pane--fill">
+                    <div class="pane__head">
+                        <span class="pane__title">Running Processes</span>
+                        <span class="pane__subtitle" id="proc-count">-- processes</span>
+                    </div>
+                    <div class="pane__scroll pane__scroll--fill">
+                        <table class="proctable proctable--full" id="proc-full-table">
+                            <thead><tr><th>PID</th><th>Name</th><th>CPU %</th><th>Memory %</th><th>Status</th></tr></thead>
+                            <tbody id="proc-full-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- === VIEW: Analytics ====================================== -->
+            <section class="view" id="view-analytics">
+                <div class="view__header">
+                    <h1 class="view__title">Predictive Analytics</h1>
+                </div>
+                <div class="analytics-layout">
+                    <div class="pane pane--wide">
+                        <div class="pane__head"><span class="pane__title">Load Forecast</span></div>
+                        <div class="pane__canvas pane__canvas--lg"><canvas id="prediction-chart"></canvas></div>
+                    </div>
+                    <div class="prediction-cards" id="prediction-cards"></div>
+                    <div class="pane">
+                        <div class="pane__head"><span class="pane__title">Optimizer Status</span></div>
+                        <div class="pane__body">
+                            <div class="kv-row"><span class="kv-label">Strategy</span><span class="kv-val" id="opt-strategy">--</span></div>
+                            <div class="kv-row"><span class="kv-label">Last Optimization</span><span class="kv-val" id="opt-last">--</span></div>
+                            <div class="kv-row"><span class="kv-label">Total Optimizations</span><span class="kv-val" id="opt-count">--</span></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ── Status Bar ─────────────────────────────────────────────────── -->
+    <footer class="statusbar" id="statusbar">
+        <div class="statusbar__left">
+            <span class="statusbar__item" id="sb-profile">Profile: --</span>
+            <span class="statusbar__sep">|</span>
+            <span class="statusbar__item" id="sb-battery">Battery: --%</span>
+            <span class="statusbar__sep">|</span>
+            <span class="statusbar__item" id="sb-source">Source: --</span>
+        </div>
+        <div class="statusbar__right">
+            <span class="statusbar__item" id="sb-npu">NPU: --</span>
+            <span class="statusbar__sep">|</span>
+            <span class="statusbar__item" id="sb-ws">WS: 0 clients</span>
+            <span class="statusbar__sep">|</span>
+            <span class="statusbar__item" id="sb-time">--:--:--</span>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/icons.js"></script>
+    <script src="/js/charts.js"></script>
+    <script src="/js/websocket.js"></script>
+    <script src="/js/dashboard.js"></script>
+    <script src="/js/npu-panel.js"></script>
+    <script src="/js/thermal-panel.js"></script>
+    <script src="/js/power-panel.js"></script>
+    <script src="/js/process-panel.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>

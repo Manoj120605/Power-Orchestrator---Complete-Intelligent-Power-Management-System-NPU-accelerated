@@ -1,0 +1,20 @@
+# Power Orchestrator — Dependencies
+# Core
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+pydantic>=2.0.0
+psutil>=5.9.0
+numpy>=1.24.0
+
+# ML / Prediction
+scikit-learn>=1.3.0
+
+# ONNX Export (optional — for NPU model compilation)
+# skl2onnx>=1.16.0
+
+# Intel NPU via OpenVINO (optional — falls back to CPU)
+# openvino>=2024.0.0
+
+# Windows-specific (optional)
+# wmi>=1.5.1
+# pywin32>=306

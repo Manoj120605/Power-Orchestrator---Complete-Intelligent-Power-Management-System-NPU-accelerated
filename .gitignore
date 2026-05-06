@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Runtime data
+*.db
+*.sqlite3
+logs/
+data/
+model_cache/
+
+# ONNX models (generated at runtime)
+models/*.onnx
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Environment
+.env
+.venv/
+venv/
+env/
+
+# Archives
+*.zip

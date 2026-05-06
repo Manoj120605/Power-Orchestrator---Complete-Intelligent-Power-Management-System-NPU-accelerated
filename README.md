@@ -1,193 +1,152 @@
-# Power Orchestrator 🚀
+# ⚡ Power Orchestrator v2.0
 
+**Intelligent Power Management System with NPU Acceleration**
 
+A real-time Windows power management dashboard that monitors system resources, predicts load patterns using ML, and automatically optimizes power profiles. Features genuine Intel NPU integration via OpenVINO with CPU fallback.
 
-Power Orchestrator is an AI-powered system that revolutionizes computer power management through intelligent automation and predictive analytics. Using Intel's Neural Processing Unit (NPU), it learns your usage patterns and proactively optimizes performance, power consumption, and thermal management.
+![Dashboard](https://img.shields.io/badge/Dashboard-Live-00D4FF?style=for-the-badge)
+![Python](https://img.shields.io/badge/Python-3.9+-3776AB?style=for-the-badge&logo=python)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.104+-009688?style=for-the-badge&logo=fastapi)
+![OpenVINO](https://img.shields.io/badge/OpenVINO-NPU-8B5CF6?style=for-the-badge)
 
-## ✨ Key Features
+---
 
-🧠 **NPU-Powered Intelligence**
-- Real-time pattern recognition using Intel NPU
-- Predicts gaming sessions and intensive workloads
-- Continuous learning from user behavior
+## Features
 
-🎮 **Gaming Session Prediction**
-- Pre-cools system before your usual gaming time
-- Automatic performance mode switching
-- Network optimization for gaming
+### 🖥️ Real-Time Dashboard
+- **System Overview** — CPU, RAM, Disk gauges with live history charts
+- **NPU Intelligence** — Inference pipeline visualization, model accuracy, CPU vs NPU latency comparison
+- **Power Management** — One-click power profile switching (Eco/Balanced/Performance/Gaming)
+- **Thermal Monitor** — Temperature gauges, trend charts, cooling profile control
+- **Process Monitor** — Top processes table with application detection
+- **Predictive Analytics** — ML-based load predictions for 5/15/30/60 minutes ahead
 
-⚡ **Smart Power Profiles**
-- ECO, Balanced, Performance, Gaming modes
-- Application-aware optimization
-- High performance only when needed (4K rendering, etc.)
+### 🧠 Intelligent Optimization
+- Automatic power profile switching based on detected applications (gaming, rendering, etc.)
+- ML-powered load prediction using RandomForest models
+- Continuous learning from real usage patterns
+- Thermal-aware throttling with automatic cooling profile adjustment
 
-🌡️ **Advanced Thermal Management**
-- 5 cooling profiles (Silent → Emergency)
-- Predictive thermal modeling
-- Prevents overheating proactively
+### 🔬 Intel NPU Integration
+- Real OpenVINO Runtime integration for NPU device detection
+- ONNX model export and NPU compilation via `core.compile_model(model, "NPU")`
+- Automatic CPU fallback if NPU is not available
+- NPU vs CPU inference benchmarking
+- Model caching for fast subsequent loads
 
-📊 **Real-Time Monitoring**
-- CPU, memory, disk, temperature tracking
-- System health scoring
-- Process and application detection
+---
 
-## 🚀 Quick Start
+## Quick Start
 
-### Prerequisites
-- Windows 10/11
-- Python 3.8+
-- Intel Core Ultra with NPU (recommended)
-- Administrator privileges
-
-### Installation
-
-1. **Clone the repository**
 ```bash
-git clone https://github.com/yourusername/power-orchestrator.git
-cd power-orchestrator
+# Clone the repository
+git clone https://github.com/Manoj120605/Power-Orchestrator---Complete-Intelligent-Power-Management-System-NPU-accelerated.git
+cd Power-Orchestrator---Complete-Intelligent-Power-Management-System-NPU-accelerated
+
+# One-click start
+python start.py
 ```
 
-2. **Install dependencies**
-```bash
-cd power_orchestrator
-pip install -r requirements.txt
-```
+The launcher will:
+1. Check Python version (3.9+ required)
+2. Install dependencies automatically
+3. Start the server on `http://localhost:8080`
+4. Open the dashboard in your browser
 
-3. **Install NPU support** (optional, for Intel Core Ultra)
-```bash
-pip install intel-npu-acceleration-library
-```
+---
 
-4. **Run as Administrator**
-```bash
-# Windows - Right-click "Run as administrator"
-run_orchestrator.bat
-
-# Or via Python
-cd power_orchestrator
-python main.py
-```
-
-## 📋 System Requirements
-
-**Minimum:**
-- Windows 10 1809+
-- Intel Core i3 / AMD Ryzen 3
-- 4 GB RAM
-- 500 MB storage
-
-**Recommended:**
-- Windows 11
-- Intel Core Ultra with NPU
-- 8 GB RAM
-- 2 GB storage
-
-## 🎯 How It Works
-
-1. **Learning Phase**: Monitors your usage patterns and application preferences
-2. **Pattern Recognition**: NPU identifies gaming schedules, work hours, and intensive tasks
-3. **Predictive Optimization**: Pre-adjusts cooling and power settings before high-load activities
-4. **Continuous Adaptation**: Becomes more accurate over time
-
-## 🔧 Configuration
-
-### Power Profiles
-- **ECO**: Maximum efficiency (50% CPU, 30% GPU)
-- **Balanced**: Optimal balance (80% CPU, 70% GPU)
-- **Performance**: Maximum performance (100% CPU/GPU)
-- **Gaming**: Gaming-optimized with thermal boost
-
-### Thermal Profiles
-- **Silent**: Minimal noise (30% fan speed)
-- **Normal**: Balanced cooling (60% fan speed)
-- **Performance**: Active cooling (80% fan speed)
-- **Aggressive**: Maximum cooling with throttling
-- **Emergency**: Critical thermal protection
-
-## 📁 Project Structure
+## Project Structure
 
 ```
-power_orchestrator/
-├── main.py                  # Main application
-├── config.py               # Configuration
-├── power_manager.py        # Power management
-├── process_monitor.py      # System monitoring
-├── thermal_monitor.py      # Thermal control
-├── predictive_engine.py    # NPU predictions
-├── performance_optimizer.py # Performance coordination
-├── utils.py                # Utilities
-├── data/                   # Configuration files
-│   ├── power_profiles.json
-│   └── thermal_profiles.json
-└── models/                 # AI models
-    ├── usage_predictor.py
-    └── thermal_predictor.py
+Power-Orchestrator/
+├── backend/
+│   ├── main.py                    # FastAPI application entry point
+│   ├── config.py                  # Pydantic-based configuration
+│   ├── utils.py                   # Logging, admin checks, helpers
+│   ├── process_monitor.py         # psutil-based system monitoring
+│   ├── thermal_monitor.py         # Temperature monitoring (WMI/simulated)
+│   ├── power_manager.py           # Windows power scheme control
+│   ├── performance_optimizer.py   # Intelligent optimization coordinator
+│   ├── npu/
+│   │   ├── detector.py            # NPU hardware detection via OpenVINO
+│   │   ├── model_manager.py       # ONNX model training & NPU compilation
+│   │   └── inference.py           # End-to-end inference pipeline
+│   └── api/
+│       ├── routes.py              # REST API endpoints
+│       └── websocket.py           # Real-time WebSocket data push
+├── frontend/
+│   ├── index.html                 # Dashboard HTML
+│   ├── css/styles.css             # Dark glassmorphism theme
+│   └── js/
+│       ├── app.js                 # Main controller
+│       ├── dashboard.js           # System overview gauges
+│       ├── charts.js              # Canvas chart renderer
+│       ├── npu-panel.js           # NPU visualization
+│       ├── thermal-panel.js       # Thermal display
+│       ├── power-panel.js         # Power profile selector
+│       ├── process-panel.js       # Process table
+│       ├── websocket.js           # WebSocket connection
+│       └── icons.js               # SVG icon system
+├── models/                        # ONNX models (generated at runtime)
+├── start.py                       # One-click launcher
+├── requirements.txt               # Python dependencies
+└── .gitignore
 ```
 
-## 🎮 Gaming Features
+---
 
-- **Auto-detection** of Steam, Epic Games, Origin, Ubisoft Connect
-- **Pre-emptive cooling** 10-15 minutes before gaming
-- **Network optimization** for lower latency
-- **Background app limiting** for maximum performance
-- **Thermal protection** during long gaming sessions
+## API Endpoints
 
-## 💻 Development
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `GET /` | GET | Dashboard UI |
+| `GET /api/metrics` | GET | System metrics (CPU, RAM, disk, network) |
+| `GET /api/processes` | GET | Top processes + app detection |
+| `GET /api/health` | GET | System health score |
+| `GET /api/thermal` | GET | Temperature readings |
+| `POST /api/thermal/cooling` | POST | Set cooling profile |
+| `GET /api/power` | GET | Power profile status |
+| `POST /api/power/profile` | POST | Switch power profile |
+| `GET /api/npu/status` | GET | NPU & model status |
+| `GET /api/npu/benchmark` | GET | NPU vs CPU benchmark |
+| `GET /api/predictions` | GET | Load predictions |
+| `POST /api/optimize` | POST | Trigger optimization cycle |
+| `WS /ws` | WebSocket | Real-time data stream |
 
-### Setup Development Environment
-```bash
-git clone https://github.com/yourusername/power-orchestrator.git
-cd power-orchestrator
-python -m venv venv
-venv\Scripts\activate
-pip install -r requirements-dev.txt
-```
+---
 
-### Running Tests
-```bash
-python -m pytest tests/
-```
+## Requirements
 
-## 🤝 Contributing
+- **Python 3.9+**
+- **Windows 10/11** (for power management features)
+- **Optional**: Intel Core Ultra CPU with NPU (for hardware acceleration)
+- **Optional**: OpenVINO Runtime 2024.0+ (for NPU compilation)
 
-We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+### Core Dependencies
+- FastAPI + Uvicorn (web server)
+- psutil (system monitoring)
+- NumPy + scikit-learn (ML predictions)
+- Pydantic (configuration)
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+### Optional Dependencies
+- `openvino` — Intel NPU/CPU inference
+- `skl2onnx` — ONNX model export
+- `wmi` + `pywin32` — Windows temperature monitoring
 
-## 📝 License
+---
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+## Configuration
 
-## 🆘 Support
+Environment variables:
 
-- 📖 **Documentation**: [Wiki](https://github.com/yourusername/power-orchestrator/wiki)
-- 🐛 **Issues**: [GitHub Issues](https://github.com/yourusername/power-orchestrator/issues)
-- 💬 **Discussions**: [GitHub Discussions](https://github.com/yourusername/power-orchestrator/discussions)
-- 📧 **Email**: support@powerorchestrator.ai
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `PO_PORT` | `8080` | Server port |
+| `PO_DEBUG` | `false` | Debug mode |
+| `PO_LOG_LEVEL` | `INFO` | Logging level |
 
-## 🗺️ Roadmap
+---
 
-- [ ] GUI Dashboard
-- [ ] Mobile companion app
-- [ ] Cloud synchronization
-- [ ] Linux/macOS support
-- [ ] Enterprise management
-- [ ] Custom scripting API
+## License
 
-## 🙏 Acknowledgments
-
-- **Intel** for NPU Acceleration Library
-- **Microsoft** for Windows Power Management APIs
-- **Open Hardware Monitor** for temperature monitoring
-- **Python Community** for excellent libraries
-
-***
-
-**⚡ Experience intelligent power management with AI-driven optimization! ⚡**
-
-*Star ⭐ this repository if you find it useful!*
-
+[MIT License](LICENSE)
